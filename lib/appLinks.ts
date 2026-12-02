@@ -40,22 +40,32 @@ export function appleTeamId(env: Env = process.env): string | null {
   return TEAM_ID.test(id) ? id : null;
 }
 
-/** ANDROID_SHA256_FINGERPRINTS: comma or space separated, any case; a
- *  malformed entry is dropped rather than served. */
-export function androidFingerprints(env: Env = process.env): string[] {
-  const all = (env.ANDROID_SHA256_FINGERPRINTS ?? "")
+const fingerprintEntries = (env: Env) =>
+  (env.ANDROID_SHA256_FINGERPRINTS ?? "")
     .split(/[\s,]+/)
     .map((s) => unquote(s).toUpperCase())
-    .filter((s) => SHA256_FINGERPRINT.test(s));
-  return [...new Set(all)];
+    .filter(Boolean);
+
+/** ANDROID_SHA256_FINGERPRINTS: comma or space separated, any case; a
+ *  malformed entry is dropped rather than served (and the build warns). */
+export function androidFingerprints(env: Env = process.env): string[] {
+  return [...new Set(fingerprintEntries(env).filter((s) => SHA256_FINGERPRINT.test(s)))];
 }
 
-/** Which vars are missing or malformed, for the build warning. */
+/** Which vars are missing or malformed, for the build warning. A typo in one
+ *  fingerprint next to a good one is reported too: Play installs (or EAS
+ *  ones) would silently open links in the browser. */
 export function appLinksEnvProblems(env: Env = process.env): string[] {
   const problems: string[] = [];
   if (!appleTeamId(env)) problems.push("APPLE_TEAM_ID (iOS links open the browser)");
   if (androidFingerprints(env).length === 0) {
     problems.push("ANDROID_SHA256_FINGERPRINTS (Android links open the browser)");
+  }
+  const bad = fingerprintEntries(env).filter((s) => !SHA256_FINGERPRINT.test(s));
+  if (bad.length > 0 && androidFingerprints(env).length > 0) {
+    problems.push(
+      `ANDROID_SHA256_FINGERPRINTS has ${bad.length} malformed entr${bad.length === 1 ? "y" : "ies"}, not served (${bad.map((b) => `"${b.slice(0, 11)}…"`).join(", ")}); the installs it signs open links in the browser`,
+    );
   }
   return problems;
 }

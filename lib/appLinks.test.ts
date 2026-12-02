@@ -59,6 +59,15 @@ describe("app link env values", () => {
     expect(appLinksEnvProblems({})).toHaveLength(2);
     expect(appLinksEnvProblems({ APPLE_TEAM_ID: TEAM })[0]).toMatch(/^ANDROID_SHA256_FINGERPRINTS/);
   });
+
+  it("a typo in one fingerprint next to a good one is not served, and warned about", () => {
+    const typo = KEY_B.slice(0, -1); // one character short
+    const env = { APPLE_TEAM_ID: TEAM, ANDROID_SHA256_FINGERPRINTS: `${KEY_A},${typo}` };
+    expect(androidFingerprints(env)).toEqual([KEY_A]);
+    const problems = appLinksEnvProblems(env);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/1 malformed entry, not served/);
+  });
 });
 
 describe("the files served", () => {
@@ -108,9 +117,9 @@ describe("the files served", () => {
     for (const p of prints) expect(p).toMatch(SHA256_FINGERPRINT);
   });
 
-  it("match the app's own ids, when the app repo is next to this one", () => {
-    const appJson = `${root}../companiescenterllc/app.json`;
-    if (!existsSync(appJson)) return;
+  // Skipped (not silently passed) where the app repo isn't next to this one.
+  const appJson = `${root}../companiescenterllc/app.json`;
+  it.skipIf(!existsSync(appJson))("match the app's own ids (app repo next to this one)", () => {
     const expo = JSON.parse(readFileSync(appJson, "utf8")).expo;
     expect(expo.ios.bundleIdentifier).toBe(APP_PACKAGE);
     expect(expo.ios.associatedDomains).toContain("applinks:companiescenter.com");
