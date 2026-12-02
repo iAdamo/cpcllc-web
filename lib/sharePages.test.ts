@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { APP_HOME, APP_SCHEME, SHARE_PAGES, appLink, isSharePage, providerPath } from "@/lib/sharePages";
@@ -93,8 +93,14 @@ describe("opening the same page in the app", () => {
   });
 
   it("iOS opens every share page in the app (apple-app-site-association lists them all)", async () => {
-    const { GET } = await import("@/app/.well-known/apple-app-site-association/route");
-    const body = await (await GET()).json();
+    vi.stubEnv("APPLE_TEAM_ID", "AB12CD34EF"); // the file is empty without one
+    let body;
+    try {
+      const { GET } = await import("@/app/.well-known/apple-app-site-association/route");
+      body = await (await GET()).json();
+    } finally {
+      vi.unstubAllEnvs();
+    }
     const paths: string[] = body.applinks.details[0].paths;
     for (const p of SHARE_PAGES) expect(paths, p).toContain(`${p}/*`);
   });
