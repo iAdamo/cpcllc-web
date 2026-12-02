@@ -1,11 +1,12 @@
-**Last Updated:** October 14, 2026
+**Last Updated:** December 2, 2026
 
 These Terms of Service form an agreement between you and Companies Center LLC governing the Companies
 Center mobile applications, companiescenter.com, and related services. Companies Center provides tools
 for Clients and independent Service Providers to discover services, exchange proposals, schedule work,
 communicate, share optional live location, document completion, and manage business records. Clients and
 Providers contract and pay one another outside Companies Center. Companies Center is responsible for its
-own Platform and any provider tools it sells, as described in these Terms.
+own Platform, as described in these Terms. Creating an account and using the Platform is free, and
+Companies Center sells no plan, membership, or subscription (Section 15).
 
 Please read these Terms before accepting them. You accept through the registration checkbox or another
 affirmative acceptance control that presents these Terms. Merely visiting a public page or receiving a
@@ -93,9 +94,6 @@ Team feature described in Section 6. A Team Task is not a Job.
 **User Content** means text, photographs, videos, files, messages, service descriptions, Jobs,
 proposals, reviews, comments, profile material, and other content submitted by a User.
 
-**Companies Center Pro or Pro** means paid or promotional business tools that may be made available only
-to eligible Service Providers.
-
 **Featured Placement** means a separately identified paid or promotional placement that may affect where
 a Provider appears in designated discovery areas.
 
@@ -166,9 +164,9 @@ for its relationship with them. Companies Center is not their employer and does 
 or pay for their work. A business may not use the Team feature to collect information it has no lawful
 basis to collect, and a member may not add photos of people or places they have no right to photograph.
 
-Client membership is not offered. Companies Center Pro and free Pro rewards are limited to eligible
-Service Providers. A Client's payment, former membership status, or referral activity does not purchase
-priority for a Job or guarantee attention from Providers.
+No plan, membership, or subscription is offered to Clients or Service Providers. A Client's payment,
+former membership status, or referral activity does not purchase priority for a Job or guarantee
+attention from Providers.
 
 Staff and administrative accounts use restricted administrative systems and are not ordinary mobile
 marketplace profiles.
@@ -318,8 +316,8 @@ This allocation does not exclude responsibility for Companies Center's own condu
 legal obligation.
 
 Nothing in this Section prevents Companies Center from separately charging an eligible Provider for
-Companies Center Pro, Featured Placement, or another Companies Center product when that product is
-expressly activated and presented at checkout.
+Featured Placement or another Companies Center product when that product is expressly offered and its
+terms are presented before purchase.
 
 ## 14. Estimates Invoices and Customer Records
 
@@ -353,42 +351,22 @@ These tools do not transfer payment for a marketplace job. Companies Center does
 account, guarantee collection, or act as escrow. Review payment instructions with the intended recipient
 before sending money.
 
-## 15. Companies Center Pro
+## 15. Paid Provider Tools
 
-Companies Center Pro is an optional Provider product. When offered, it supplies the business tools or
-limits identified before purchase. The marketplace has no Client membership. Pro does not purchase
-guaranteed organic ranking, priority for Client Jobs, leads, bookings, income, or results. Featured
-Placement is separate under Section 16.
+Companies Center does not currently offer any paid plan, membership, subscription, or paid tool, on the
+website or in the iOS or Android apps. Creating an account and using the Platform is free. Companies
+Center Pro, a prepaid tool package for Providers described in earlier versions of these Terms, is not
+offered and cannot be purchased.
 
-Pro is sold through the website as a prepaid period. It does not renew automatically, does not save a
-payment method for renewal, and has no purchase channel inside the iOS or Android releases covered by
-these Terms. A new paid period requires a new purchase. A free promotional entitlement does not itself
-authorize a later charge.
-
-Before payment, the offer identifies Companies Center as the seller, the included functions, total price
-and currency, applicable taxes or charges, paid period, and refund conditions. For an enabled USD
-purchase, Stripe Checkout receives payment credentials on its hosted page. Companies Center receives
-limited payment and entitlement records described in the Privacy Policy. A checkout that is not offered cannot charge you.
-
-At the end of a prepaid period, the associated paid access ends unless a new period or disclosed
-promotion applies. There is no recurring payment to cancel. You may stop using Pro at any time.
-Voluntary nonuse or account deletion does not automatically generate a refund; any refund offered at
-purchase and any mandatory right still apply. Send billing questions to companiescenterserv@gmail.com or
-in-app Customer Support and include the transaction reference, without card credentials.
-
-We will not increase the price of an already purchased period. If we discontinue a purchased function or
-materially reduce the promised paid service during that period for reasons unrelated to your breach, we
-will provide the service owed, an equivalent remedy you accept, or a proportionate refund for the
-undelivered portion, as appropriate under the purchase terms and law. A promotional credit is not a
-substitute for a refund that the law requires. Section 32 addresses restrictions for breach.
-
-Future trials, recurring billing, or different purchase channels require their own disclosed terms and
-any required informed consent before they apply. Accepting these Terms does not authorize such a change
-or a future charge.
+If Companies Center offers a paid tool in the future, the offer will identify the seller, the included
+functions, the price, the period, any renewal, and the refund conditions before purchase, and purchases
+inside the apps will use the purchase method the applicable app store requires. Accepting these Terms
+does not authorize any charge. Send billing questions to companiescenterserv@gmail.com or in-app
+Customer Support.
 
 ## 16. Featured Placement
 
-Featured Placement is separate from Companies Center Pro. If offered, it may place a Provider in a
+If offered, Featured Placement may place a Provider in a
 designated sponsored or featured area for a disclosed period. It will be labeled so users can
 distinguish paid placement from ordinary results. Featured listings can appear before other results in
 discovery. Unless the specific offer promises otherwise, purchasing a placement does not guarantee a
@@ -404,10 +382,10 @@ rules prohibit.
 
 ## 17. Provider Referrals and Invitations
 
-Companies Center may allow eligible Providers to invite other Providers and earn promotional Pro time or
-another disclosed benefit. Client referral rewards for Pro are not offered. The referral interface or
-separate program terms identify eligibility, qualification events, reward amount, expiration, limits,
-and any payment condition.
+Providers can invite other businesses to Companies Center with an invite code. Inviting earns no reward,
+credit, or other benefit at present. If a referral reward is offered in the future, the referral
+interface or separate program terms will identify eligibility, qualification events, reward amount,
+expiration, limits, and any payment condition before participation.
 
 A referral reward has no cash value, may not be sold or transferred, and may be withdrawn if obtained
 through mistake, fraud, self-referral, duplicate accounts, fabricated activity, or violation of these
@@ -690,7 +668,7 @@ availability of Sanux can change under Section 33.
 
 ## 27. Third Party Services and Communications
 
-Platform functions use or link to maps, navigation, app stores, hosted checkout, email, push delivery,
+Platform functions use or link to maps, navigation, app stores, email, push delivery,
 social sign-in, AI, and other services identified in the Privacy Policy. A service can process
 information under its own terms. A link does not make Companies Center the operator of an independently
 selected service.
@@ -827,8 +805,9 @@ promise that every invoice, dispute record, recipient copy, or backup disappears
 account identifier linked to retained records is not necessarily anonymous. Retention must remain
 limited to its justified purpose, and privacy requests remain available during any lawful hold.
 
-Deleting an account ends its remaining Pro access. The current prepaid model has no recurring payment or
-in-app subscription to cancel. Refunds follow Section 15, the purchase terms, and applicable law.
+Companies Center sells no plan or subscription, so deleting an account leaves no recurring payment or
+in-app subscription to cancel. Any remedy for a purchased Featured Placement follows Section 16 and
+applicable law.
 Deleting an account does not extinguish a lawful debt, warranty, claim, or other obligation between a
 Client and Provider.
 
@@ -863,7 +842,8 @@ matter, subject to appropriate identity and safety checks.
 
 A restriction for your material breach does not automatically create a right to a refund, but it cannot
 confiscate a refund required by law or promised at purchase. If we terminate paid access for reasons
-unrelated to your breach or fail to supply the paid service, the remedy in Section 15 applies.
+unrelated to your breach or fail to supply the paid service, the remedy promised at purchase applies
+(for Featured Placement, Section 16).
 Suspension does not authorize indefinite retention of unrelated information.
 
 Accrued lawful payment duties, claims, and rights under direct agreements between users can survive
@@ -892,7 +872,7 @@ different collection, AI use, or charge without the required disclosure and choi
 A Companies Center Store selling separate web-development, app-development, or marketing projects is not
 offered under these Terms. If introduced, those services require a specific scope, price, payment,
 cancellation, refund, ownership, and privacy agreement before an order is accepted. They are distinct
-from the current marketplace and prepaid provider tools.
+from the current marketplace.
 
 ## 34. Changes to These Terms
 
@@ -1129,7 +1109,7 @@ individual-arbitration and class restrictions in this Section for claims covered
 ### 39.11 Thirty Day Rejection Option
 
 You may reject this arbitration agreement within 30 calendar days after you affirmatively accept this
-October 14, 2026 version. Email companiescenterserv@gmail.com with the subject Arbitration Opt Out, or
+December 2, 2026 version. Email companiescenterserv@gmail.com with the subject Arbitration Opt Out, or
 mail Companies Center LLC, Attn Arbitration Opt Out, at the address in Section 43. You may instead use
 the optional Arbitration Opt Out form at https://companiescenter.com/legal-notice. State your name, the
 account email if you have one, a contact address, and your decision to reject arbitration. An email sent

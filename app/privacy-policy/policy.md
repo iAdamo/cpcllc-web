@@ -1,4 +1,4 @@
-**Last Updated:** October 14, 2026
+**Last Updated:** December 2, 2026
 
 Companies Center LLC operates a local services marketplace through the Companies Center mobile
 applications and companiescenter.com. This Policy explains the personal information we collect, its
@@ -7,8 +7,8 @@ exercise privacy choices.
 
 The marketplace is for adults age 18 or older. One account may be used as a Client and a Service
 Provider. Payments for work arranged between Clients and Service Providers take place outside
-Companies Center. Separately, Companies Center may sell its own prepaid provider tools through the
-website. Optional location sharing and the Sanux artificial intelligence assistant have their own
+Companies Center. Companies Center itself sells no plan, membership, or subscription.
+Optional location sharing and the Sanux artificial intelligence assistant have their own
 controls, described below. A business can also use the Team feature to give the people in its own team
 Team Tasks, as described in Section 13A.
 
@@ -228,16 +228,11 @@ Companies Center or a bank. Document generation, sharing, and retention are desc
 
 ### 5.13 Payments for Companies Center Tools
 
-Companies Center Pro is a provider product sold as a prepaid period through the website when enabled. It
-does not renew automatically and does not save a payment method for later renewal. There is no Client
-membership and no in-app purchase channel for Pro in the mobile releases covered by this Policy.
-
-For USD purchases offered through Stripe Checkout, the hosted checkout identifies Stripe before payment.
-We send the processor the purchaser's email, amount, currency, plan and transaction references,
-and relevant account or plan identifiers. We receive and retain the processor reference,
-successful-payment status, amount, currency, plan, paid-period dates, and processor name. We do not
-receive or store card numbers, security codes, last four digits, expiry dates, card brand, or billing
-address through this integration. If checkout is not offered, this payment flow does not occur.
+Companies Center does not currently sell any plan, membership, subscription, or paid tool, on the website
+or in the apps, so it collects no payment information for one. Companies Center Pro, a prepaid provider
+tool described in earlier versions of this Policy, is not offered. If a paid tool is offered in the
+future, this Policy will be updated before any payment information is collected, naming the processor
+and the records we keep.
 
 ### 5.14 Devices, Diagnostics, and Operational Records
 
@@ -281,8 +276,7 @@ Google's separate processing.
 
 We use cookies and device storage for authentication, account continuity, security, language, theme,
 saved items, drafts, referrals, and certain interface choices. We do not use our own advertising or
-behavioral-analytics cookies. Maps, optional sign-in, and processor-hosted checkout can involve
-providers' own storage. The app also keeps on the device which team a person last opened and, while the
+behavioral-analytics cookies. Maps and optional sign-in can involve providers' own storage. The app also keeps on the device which team a person last opened and, while the
 device is offline, a Team Task completion and its photos until it is sent. Section 19 describes the
 categories and controls.
 
@@ -337,14 +331,13 @@ its people and see who completed them.
 Messages, files, contact details, and notification tokens deliver user communications and requested
 updates. Location supports a saved search area, a map query, an authorized job-site disclosure, or a
 voluntary live session, depending on the feature selected. Provider business records produce estimates
-and invoices; purchase records determine access to Companies Center products and support billing,
-disputes, and accounting.
+and invoices.
 
 Support, report, and audit information helps staff investigate problems, moderate content, handle
 disputes, protect accounts, answer rights requests, and respond to legal matters. Error records identify
 and reproduce failures and assess service reliability. Marketing choices and suppression records decide
-who receives optional promotional messages. Referral records attribute rewards and prevent repeated
-claims.
+who receives optional promotional messages. Referral records show which business invited which
+and prevent repeated claims.
 
 We do not use precise location, private messages, provider bank details, Team Task content, or Sanux
 prompts for targeted advertising. We do not infer unrelated personal characteristics from precise
@@ -355,7 +348,7 @@ applicable to that use.
 
 Registration and profile completion require the information identified in the relevant screens. A
 provider's service and business details support its listing. Additional fields are needed only for the
-requested feature, such as a job address, invoice recipient, attachment, or paid checkout.
+requested feature, such as a job address, invoice recipient, or attachment.
 
 Users can enter an address manually instead of allowing current-device location. Core marketplace use
 does not require a background live-location session, use of Sanux, or agreeing to marketing. Declining an
@@ -652,7 +645,7 @@ records, or another person's private information. Use Customer Support for accou
 ## 18. Notifications, Email, and Other Communications
 
 We send account, verification, recovery, security, Job, Booking, Team Task, message, support, dispute,
-policy, and purchase communications by the channels available for that feature. We do not currently send
+and policy communications by the channels available for that feature. We do not currently send
 SMS or make marketing calls.
 
 Offers and news about Companies Center are marketing. They reach a person by push notification or email,
@@ -717,8 +710,7 @@ banner-dismissal storage ends when the tab closes.
 
 Browser controls can clear site data or restrict cookies, which may interrupt sign-in or preferences.
 Maps load when their screen opens and can send device or browser information and use the map provider's
-storage. Hosted checkout uses the payment provider's own cookies on its own page. Those providers'
-notices explain their separate uses and controls.
+storage. The map provider's notice explains its separate uses and controls.
 
 Do Not Track (DNT) and Global Privacy Control (GPC) are different signals. Our current website does not
 detect or respond to either one. We do not use the described releases for tracking people across other
@@ -738,7 +730,7 @@ review, team, or document share as described in this Policy. Authorized staff an
 access for their assigned support, moderation, dispute, rights-request, security, and infrastructure
 responsibilities.
 
-The services below receive information for the listed functions. Optional sign-in, checkout, or web-push
+The services below receive information for the listed functions. Optional sign-in or web-push
 integrations receive feature data only when enabled and used.
 
 **Hostinger VPS and MongoDB Atlas.** Hostinger hosts the website, API, cache, and files. Atlas stores
@@ -769,11 +761,6 @@ separate retention.
 **Optional Google and Facebook sign-in.** When enabled and selected, Google or Meta authentication
 exchanges tokens or authorization codes and permitted identity or profile information, including name and
 email where provided. It is separate from our own password authentication.
-
-**Stripe Checkout for enabled USD purchases.** When offered and selected, hosted checkout receives
-payment credentials directly, plus email, plan, amount, currency, reference, and account or plan metadata
-from us. We retain the limited returned records described in Section 5.13. Stripe can have separate
-fraud-prevention and legal purposes.
 
 **Browser web push services.** When web push is enabled and accepted, the browser delivery service
 processes the subscription and notification payload needed to deliver web alerts.
@@ -807,9 +794,8 @@ other valuable consideration or share it for cross-context behavioral advertisin
 do not use advertising identifiers, tracking pixels, advertising audiences, or data brokers. Functional
 disclosure to a vendor remains a disclosure even when it is not a statutory sale or advertising sharing.
 
-Clearly labeled featured placement can move a provider higher in discovery. That is an internal paid
-listing product, separate from Pro, and does not sell Client information or guarantee leads, work, or
-income. Pro does not purchase guaranteed organic ranking or Client priority.
+Clearly labeled featured placement can move a provider higher in discovery. That is an internal paid or promotional
+listing product and does not sell Client information or guarantee leads, work, or income.
 
 There is currently no separate Do Not Sell or Share page or privacy-choice center. Users can submit
 applicable requests through Section 29. Before beginning any covered sale, sharing, or targeted
@@ -821,13 +807,8 @@ Users choose how to pay for real-world work independently. Companies Center does
 funds, provide escrow, or verify that a job has been paid. The chosen bank or payment service has its own
 privacy practices.
 
-For our own enabled provider tools, the website sends users to the identified hosted checkout. Processor
-credentials remain with that processor; the limited references and paid-period records we receive support
-access, customer service, disputes, fraud prevention, and accounting. No Companies Center checkout cookie
-is required on our return page, which reads the payment status and reference supplied on return.
-
-Deleting an account ends its remaining Pro access. There is no recurring charge to cancel in the
-described prepaid model. Refund questions are handled under the applicable purchase terms and law.
+Companies Center does not currently sell provider tools, so it runs no checkout and keeps no payment
+records of its own (Section 5.13). There is no recurring charge to cancel.
 
 ## 23. Service Providers and International Processing
 
@@ -965,9 +946,10 @@ subject to applicable deletion rights and specific legal holds. The retained doc
 customer details and provider bank instructions; it is not automatically anonymous. Files are deleted
 when their retention ends.
 
-**Purchases of Companies Center tools.** Seven years from the end of the prepaid period, including after
-account deletion, subject to applicable deletion rights and specific legal holds. Includes processor
-reference, amount, currency, plan, period, and status; it does not include card credentials.
+**Purchases of Companies Center tools.** None are sold at present (Section 5.13). If one is offered
+later, its purchase records are kept seven years from the end of the paid period, including after
+account deletion, subject to applicable deletion rights and specific legal holds, and never include card
+credentials.
 
 **Error reports and server logs.** Error reports use volume-based cleanup: when at least 500 records
 exist, a daily process removes the 500 oldest. There is no fixed maximum age for the remainder. Server
@@ -975,7 +957,7 @@ console logs follow the server's configured rotation settings. Applicable deleti
 incident-preservation needs are considered separately.
 
 **Referral records.** Referral codes, redemptions, qualification dates, and benefits remain after account
-deletion to record rewards and prevent repeat claims. There is no automatic time-based expiry; applicable
+deletion to show which business invited which and prevent repeat claims. There is no automatic time-based expiry; applicable
 deletion requests are assessed separately.
 
 **Marketing suppression and newsletter.** Announcement suppression keeps a hash of the email until a
@@ -1064,7 +1046,7 @@ their photos, the record of changes, and team settings.
 When Sign in with Apple is enabled, its associated authorization is revoked during deletion and the
 stored revocation token is removed. We send applicable deletion instructions to processors and address
 permitted exceptions. Independent copies held by another person outside our systems cannot be recalled by
-an account purge. Remaining Pro access ends with the account as described in Section 22.
+an account purge.
 
 ## 28. Access, Correction, Portability, and Other Rights
 
