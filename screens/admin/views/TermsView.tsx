@@ -17,12 +17,15 @@ import {
   getAdminTerms,
   publishTerms,
   type AdminTerms,
+  type PublishTermsInput,
   type TermsType,
 } from "@/axios/terms";
 import {
   isWebsitePolicy,
   publishPlan,
+  publishRequest,
   WEBSITE_POLICIES,
+  withPublished,
   type PublishPlan,
   type WebsiteVersions,
 } from "@/lib/legalVersions";
@@ -64,17 +67,32 @@ function fmtDate(v?: string) {
  * the Terms of Service take their version from the website's Last Updated
  * date (lib/legalVersions), so the admin decides when, not what.
  */
-export function PlanNotice({ plan, label }: { plan: PublishPlan; label: string }) {
+export function PlanNotice({
+  plan,
+  label,
+  loaded = true,
+}: {
+  plan: PublishPlan;
+  label: string;
+  /** False until the versions users accept now have loaded: nothing is said about them before that. */
+  loaded?: boolean;
+}) {
   if (plan.kind === "typed") return null;
-  const tone =
-    plan.kind === "publish"
+  const warn = plan.kind === "publish" && plan.older;
+  const tone = warn
+    ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300"
+    : plan.kind === "publish" && loaded
       ? "border-brand-200 bg-brand-50 text-brand-800 dark:border-brand-900/50 dark:bg-brand-950/30 dark:text-brand-200"
       : "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300";
   let text: string;
   if (plan.kind === "undated") {
-    text = `The website's ${label} has no Last Updated date at the top, so there is no version to publish. Add the date to the document and deploy the website.`;
+    text = `The website's ${label} has no Last Updated date at the top, so there is no version to publish. The date has to be added to the document on the website first.`;
+  } else if (!loaded) {
+    text = `The website's ${label} was last updated ${plan.version}. Loading the version users accept now…`;
   } else if (plan.kind === "current") {
-    text = `Users already accept the ${label} the website shows (last updated ${plan.version}). To change it, edit the document and deploy the website; its new Last Updated date becomes the next version you can publish here.`;
+    text = `Users already accept the ${label} the website shows (last updated ${plan.version}). When the document on the website changes, its new Last Updated date appears here to publish.`;
+  } else if (plan.older) {
+    text = `The website's ${label} was last updated ${plan.version}, which is older than the version users accept now (${plan.replaces}). Publish only if the website's text was changed back on purpose.`;
   } else if (plan.replaces) {
     text = `The website's ${label} was last updated ${plan.version}. Users still accept ${plan.replaces}. Publish when you want everyone to accept the ${plan.version} text.`;
   } else {
@@ -106,17 +124,22 @@ export function TermsView({
   const [contentUrl, setContentUrl] = useState(TYPES[0].defaultUrl);
   const [confirming, setConfirming] = useState(false);
 
+  const loaded = data !== undefined;
   const plan = publishPlan(type, websiteVersions, byType.get(type)?.version);
-  // A website policy publishes the date and page the website shows; only
-  // Payments Terms, which has no page here, takes typed values.
+  // A website policy publishes the date and page the website shows, and only
+  // once the versions users accept now have loaded; Payments Terms, which has
+  // no page here, takes typed values (lib/legalVersions).
   const fromWebsite = isWebsitePolicy(type);
-  const nextVersion =
-    plan.kind === "typed" ? version.trim() : plan.kind === "publish" ? plan.version : "";
+  const request =
+    fromWebsite && !loaded ? null : publishRequest(type, plan, { version, contentUrl });
   const nextUrl = fromWebsite ? WEBSITE_POLICIES[type].url : contentUrl.trim();
 
   const publish = useMutation({
-    mutationFn: () => publishTerms({ termsType: type, version: nextVersion, contentUrl: nextUrl }),
-    onSuccess: () => {
+    mutationFn: (input: PublishTermsInput) => publishTerms(input),
+    onSuccess: (created) => {
+      // Show the new version at once: until the reload lands, the old data
+      // would offer to publish the same text again.
+      qc.setQueryData<AdminTerms[]>(adminKeys.terms, (old) => withPublished(old, created));
       qc.invalidateQueries({ queryKey: adminKeys.terms });
       setConfirming(false);
       setVersion("");
@@ -131,11 +154,7 @@ export function TermsView({
   };
 
   const activeLabel = TYPES.find((x) => x.type === type)?.label ?? type;
-  // A website policy waits for the current versions to load, so it never
-  // offers to publish the text users already accept.
-  const canPublish = fromWebsite
-    ? data !== undefined && plan.kind === "publish"
-    : nextVersion.length > 0 && nextUrl.length > 0;
+  const canPublish = request !== null && !publish.isPending;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -245,7 +264,7 @@ export function TermsView({
           ))}
         </div>
 
-        <PlanNotice plan={plan} label={activeLabel} />
+        <PlanNotice plan={plan} label={activeLabel} loaded={loaded} />
 
         {/* Inputs: typed only for a policy the website does not show */}
         {fromWebsite ? (
@@ -255,7 +274,18 @@ export function TermsView({
                 New version (the website&apos;s Last Updated date)
               </dt>
               <dd className="font-semibold text-slate-900 dark:text-white">
-                {plan.kind === "publish" ? plan.version : "Nothing new to publish"}
+                {!loaded
+                  ? isError
+                    ? "Unavailable until the current versions load"
+                    : "Loading…"
+                  : request
+                    ? request.version
+                    : "Nothing new to publish"}
+                {request && (
+                  <span className="mt-1 block text-xs font-normal text-slate-500 dark:text-slate-400">
+                    Users see it as &quot;Version {request.version}&quot; when they are asked to accept.
+                  </span>
+                )}
               </dd>
             </div>
             <div>
@@ -320,7 +350,7 @@ export function TermsView({
 
         {publish.isError && (
           <p className="mt-3 text-sm text-red-600 dark:text-red-400">
-            Publish failed. Check the version and URL, then try again.
+            Publish failed. Refresh, then try again.
           </p>
         )}
         {publish.isSuccess && (
@@ -331,11 +361,11 @@ export function TermsView({
 
         {/* Action */}
         <div className="mt-4 flex items-center justify-end gap-2">
-          {confirming ? (
+          {confirming && request ? (
             <>
               <span className="mr-auto text-sm text-slate-600 dark:text-slate-300">
                 Publish the {activeLabel}, version{" "}
-                <strong>{nextVersion}</strong>, for all users?
+                <strong>{request.version}</strong>, for all users?
               </span>
               <button
                 type="button"
@@ -346,8 +376,8 @@ export function TermsView({
               </button>
               <button
                 type="button"
-                disabled={publish.isPending || !canPublish}
-                onClick={() => publish.mutate()}
+                disabled={!canPublish}
+                onClick={() => publish.mutate(request)}
                 className="flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {publish.isPending && (

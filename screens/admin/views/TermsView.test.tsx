@@ -40,6 +40,7 @@ describe("Admin > Terms", () => {
     expect(html).toContain("New version (the website&#x27;s Last Updated date)");
     expect(html).not.toContain('placeholder="e.g. v1.1"');
     expect(html).toContain('href="https://companiescenter.com/privacy-policy"');
+    expect(html).toContain("Users see it as &quot;Version December 16, 2026&quot; when they are asked to accept.");
     expect(publishButton(html)).not.toMatch(/ disabled=""/);
   });
 
@@ -50,8 +51,14 @@ describe("Admin > Terms", () => {
     expect(publishButton(html)).toMatch(/ disabled=""/);
   });
 
-  it("waits for the current versions before offering to publish", () => {
+  // Regression (critic, 2026-12-16): while loading, the view said "No version
+  // is published yet" and showed the date as the new version.
+  it("says nothing about the current version, and offers nothing, until it has loaded", () => {
     const html = render(website);
+    expect(html).toContain("The website&#x27;s Privacy Policy was last updated December 16, 2026. Loading the version users accept now");
+    expect(html).not.toContain("No version is published yet");
+    expect(html).not.toContain("Users see it as");
+    expect(html).toMatch(/<dd[^>]*>Loading…/);
     expect(publishButton(html)).toMatch(/ disabled=""/);
   });
 
@@ -70,6 +77,12 @@ describe("the notice for each case", () => {
     expect(notice({ kind: "publish", version: "December 16, 2026" })).toContain(
       "The website&#x27;s Terms of Service was last updated December 16, 2026. No version is published yet.",
     );
+  });
+
+  it("a website date older than the version users accept is a warning", () => {
+    const html = notice({ kind: "publish", version: "December 2, 2026", replaces: "December 16, 2026", older: true });
+    expect(html).toContain("which is older than the version users accept now (December 16, 2026). Publish only if the website&#x27;s text was changed back on purpose.");
+    expect(html).toContain("bg-amber-50");
   });
 
   it("Payments Terms, typed by the admin, gets no notice", () => {

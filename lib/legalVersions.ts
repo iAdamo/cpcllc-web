@@ -1,3 +1,4 @@
+import type { AdminTerms, PublishTermsInput, TermsType } from "@/axios/terms";
 import { readLegalDoc } from "@/lib/legalDoc";
 
 /**
@@ -46,8 +47,9 @@ export type PublishPlan =
   | { kind: "undated" }
   /** Users already accept the text the website shows. */
   | { kind: "current"; version: string }
-  /** The website shows text users have not been asked to accept. */
-  | { kind: "publish"; version: string; replaces?: string };
+  /** The website shows text users have not been asked to accept. `older`:
+   *  its date is before the version users accept now (a rolled-back text). */
+  | { kind: "publish"; version: string; replaces?: string; older?: boolean };
 
 /**
  * What Admin > Terms can publish for a policy, given the website's dates and
@@ -63,5 +65,36 @@ export function publishPlan(
   if (!version) return { kind: "undated" };
   const active = activeVersion?.trim();
   if (active === version) return { kind: "current", version };
-  return active ? { kind: "publish", version, replaces: active } : { kind: "publish", version };
+  if (!active) return { kind: "publish", version };
+  // A legacy label ("v1.0") is not a date, so it is never "newer".
+  const older = Date.parse(version) < Date.parse(active);
+  return older ? { kind: "publish", version, replaces: active, older } : { kind: "publish", version, replaces: active };
+}
+
+/**
+ * The request Admin > Terms sends, or null when there is nothing to publish.
+ * A website policy sends the website's date and page; Payments Terms sends
+ * the typed version and URL, both required.
+ */
+export function publishRequest(
+  type: TermsType,
+  plan: PublishPlan,
+  typed: { version: string; contentUrl: string },
+): PublishTermsInput | null {
+  if (plan.kind === "typed") {
+    const version = typed.version.trim();
+    const contentUrl = typed.contentUrl.trim();
+    return version && contentUrl ? { termsType: type, version, contentUrl } : null;
+  }
+  if (plan.kind !== "publish" || !isWebsitePolicy(type)) return null;
+  return { termsType: type, version: plan.version, contentUrl: WEBSITE_POLICIES[type].url };
+}
+
+/**
+ * The active versions once `created` is published: it replaces the active
+ * version of its type. Applied to the cache as soon as the publish succeeds,
+ * so the view never offers to publish the same text twice while it reloads.
+ */
+export function withPublished(list: AdminTerms[] | undefined, created: AdminTerms): AdminTerms[] {
+  return [...(list ?? []).filter((t) => t.termsType !== created.termsType), created];
 }
