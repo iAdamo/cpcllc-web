@@ -1,4 +1,4 @@
-**Last Updated:** December 2, 2026
+**Last Updated:** December 16, 2026
 
 Companies Center LLC operates a local services marketplace through the Companies Center mobile
 applications and companiescenter.com. This Policy explains the personal information we collect, its
@@ -269,8 +269,8 @@ before collection begins.
 
 When a user chooses Sanux and accepts its notice, Companies Center processes the text and conversational
 context submitted to the assistant and sends it to Google's Gemini API. The assistant does not retrieve
-private account records or take actions for a user. Section 17 explains the payload, consent, and
-Google's separate processing.
+private account records or take actions for a user. Section 17 explains the payload, consent, and how
+Google processes it for us.
 
 ### 5.17 Cookies and Device Storage
 
@@ -590,17 +590,21 @@ marketplace messages, Job records, Team Tasks, financial records, or uploaded fi
 into the conversation is included in the text sent to Google and is not automatically redacted. Technical
 and security data processed by Companies Center are described in Section 5.14.
 
-### 17.4 Training, Improvement, and Human Review
+### 17.4 Google's Role, Training, and Human Review
 
-Companies Center does not use Sanux prompts or responses to train its own AI models. Google may process
-submitted content for safety monitoring and, where its applicable service terms permit, product and model
-improvement and human review.
+Sanux uses Google's paid Gemini API service, through a Google Cloud project with an active billing
+account. Under Google's terms for paid services, Google does not use Sanux prompts or responses to
+improve its products. It processes them as our data processor under the Google Data Processing Addendum
+for Products Where Google is a Data Processor, which limits Google's use to providing the service,
+detecting and preventing violations of its usage policy, keeping the service safe and secure, and
+required legal or regulatory disclosures. We have reviewed these terms and confirm that they give Sanux
+content the same or equal protection as this Policy.
 
-Google's Unpaid Services terms allow inputs and outputs to be used to improve products and
-machine-learning technologies and to be reviewed by people. Its Paid Services terms exclude use of
-prompts and responses for product improvement, while allowing security, abuse-monitoring, and required
-legal processing. This Policy does not represent that all Sanux submissions receive paid-service
-protections. Do not submit personal, sensitive, or confidential information.
+Companies Center does not use Sanux prompts or responses to train its own AI models. When Google's safety
+filters or abuse detection flag a prompt or answer, authorized Google employees may review it to enforce
+Google's usage policy. Google states that content logged for abuse monitoring is not used to train AI
+models other than those that enforce its policies. Do not submit personal, sensitive, or confidential
+information.
 
 ### 17.5 Storage and Retention
 
@@ -609,13 +613,14 @@ remains in the app or website's memory while the chat is open and is processed t
 obtain an answer. Technical diagnostics may be generated under Sections 5.14 and 26. We retain the
 separate permission record as described above.
 
-Google states that it retains prompts, context, and outputs for 55 days for abuse monitoring. Authorized
-personnel may review flagged content, and monitoring data may support policy-enforcement models. This is
-not a 55-day limit on separate uses permitted by Google's Unpaid Services terms. Google's processing can
-continue after you close the chat or delete a Companies Center account.
+Google states that it retains prompts, context, and outputs for 55 days to detect and prevent violations
+of its usage policy, and that it may store this data transiently or cache it in any country where Google
+or its agents maintain facilities. Google's copies can remain for that period after you close the chat or
+delete a Companies Center account.
 
-Google's service terms are available at https://ai.google.dev/gemini-api/terms, its abuse-monitoring
-explanation at https://ai.google.dev/gemini-api/docs/usage-policies, and its privacy policy at
+Google's Gemini API terms are available at https://aistudio.google.com/docs/terms, its usage policy and
+abuse-monitoring explanation at https://aistudio.google.com/docs/usage-policies, its data processing
+terms at https://business.safety.google/processorterms/, and its privacy policy at
 https://policies.google.com/privacy. These notices supplement the specific disclosures in this section.
 
 ### 17.6 Withdrawing Permission and Requesting Deletion
@@ -755,8 +760,9 @@ server. Native Android geocoding can send coordinates. FCM delivers Android push
 see the device IP for direct device requests.
 
 **Google Gemini API.** Receives Sanux conversation context through our server after the separate notice
-is accepted. Section 17 explains Google's uses, including possible product improvement, human review, and
-separate retention.
+is accepted, as our data processor under Google's paid-service terms. Google does not use it to improve
+its products; Section 17 explains abuse monitoring, human review of flagged content, and the 55-day
+retention.
 
 **Optional Google and Facebook sign-in.** When enabled and selected, Google or Meta authentication
 exchanges tokens or authorization codes and permitted identity or profile information, including name and
@@ -967,8 +973,8 @@ automatically erasing it. It currently has no scheduled age-based purge and is n
 newsletters. Applicable deletion requests are handled separately.
 
 **Sanux conversations.** Not stored in our application database; conversation text remains in interface
-memory while the chat is open. Google receives submitted context and responses as described in Section 17
-and applies its separate uses and retention. AI-consent version and time are account or local-device
+memory while the chat is open. Google receives submitted context and responses as our data processor
+and keeps them for 55 days for abuse monitoring, as described in Section 17. AI-consent version and time are account or local-device
 records, not conversation content.
 
 **Backup and deletion-ledger copies.** Database snapshots remain until they expire under the backup

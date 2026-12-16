@@ -1,4 +1,4 @@
-**Last Updated:** December 2, 2026
+**Last Updated:** December 16, 2026
 
 These Terms of Service form an agreement between you and Companies Center LLC governing the Companies
 Center mobile applications, companiescenter.com, and related services. Companies Center provides tools
@@ -643,11 +643,11 @@ payment credentials, identity documents, exact private addresses, confidential b
 other people's private information.
 
 Companies Center does not use Sanux prompts or responses to train its own models and does not save the
-conversation in its application database. Google's processing, retention, possible human review, and
-product or model improvement depend on the applicable service terms, as explained in Section 17 of the
-Privacy Policy. These Terms do not promise paid-service protections for every submission,
-confidentiality from Google, or deletion of Google's copies when an account is deleted. Google's terms
-are at https://ai.google.dev/gemini-api/terms.
+conversation in its application database. Sanux uses Google's paid Gemini API: Google processes
+submissions as our data processor, does not use them to improve its products, and keeps them for 55 days
+to detect abuse, during which authorized Google employees may review flagged content, as explained in
+Section 17 of the Privacy Policy. Deleting your account does not erase Google's copies before that period
+ends. Google's terms are at https://aistudio.google.com/docs/terms.
 
 Signed-in users can turn Sanux off at Profile > Account > Sanux assistant, withdrawing the recorded
 permission and stopping further requests from that account. Turning it back on presents the notice
@@ -1109,7 +1109,7 @@ individual-arbitration and class restrictions in this Section for claims covered
 ### 39.11 Thirty Day Rejection Option
 
 You may reject this arbitration agreement within 30 calendar days after you affirmatively accept this
-December 2, 2026 version. Email companiescenterserv@gmail.com with the subject Arbitration Opt Out, or
+December 16, 2026 version. Email companiescenterserv@gmail.com with the subject Arbitration Opt Out, or
 mail Companies Center LLC, Attn Arbitration Opt Out, at the address in Section 43. You may instead use
 the optional Arbitration Opt Out form at https://companiescenter.com/legal-notice. State your name, the
 account email if you have one, a contact address, and your decision to reject arbitration. An email sent
