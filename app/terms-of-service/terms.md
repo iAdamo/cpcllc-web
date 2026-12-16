@@ -1109,7 +1109,7 @@ individual-arbitration and class restrictions in this Section for claims covered
 ### 39.11 Thirty Day Rejection Option
 
 You may reject this arbitration agreement within 30 calendar days after you affirmatively accept this
-December 16, 2026 version. Email companiescenterserv@gmail.com with the subject Arbitration Opt Out, or
+version of these Terms. Email companiescenterserv@gmail.com with the subject Arbitration Opt Out, or
 mail Companies Center LLC, Attn Arbitration Opt Out, at the address in Section 43. You may instead use
 the optional Arbitration Opt Out form at https://companiescenter.com/legal-notice. State your name, the
 account email if you have one, a contact address, and your decision to reject arbitration. An email sent

@@ -156,13 +156,14 @@ describe("Terms of Service", () => {
     return flat(doc.body.slice(from, to < 0 ? undefined : to));
   };
 
-  // The 30-day arbitration rejection window runs from accepting "this
-  // [date] version" (Section 39.11), so that date must be this version's.
-  // The October 8 PDF was published as October 11 (2026-10-11).
-  it("the arbitration opt-out names this version's own date", () => {
-    expect(section(39)).toContain(`accept this ${doc.lastUpdated} version`);
-    const dated = [...flat(doc.body).matchAll(/([A-Z][a-z]+ \d{1,2}, 20\d\d) version/g)].map((m) => m[1]);
-    expect(new Set(dated)).toEqual(new Set([doc.lastUpdated]));
+  // The 30-day arbitration rejection window runs from accepting "this version
+  // of these Terms" (Section 39.11). The Last Updated line names the version
+  // and Admin > Terms publishes it, so the clause carries no date of its own:
+  // until 2026-12-16 it repeated the date, and every revision had to edit the
+  // arbitration clause too or leave it pointing at an old version.
+  it("the arbitration opt-out runs from accepting this version, with no date of its own", () => {
+    expect(section(39)).toContain("after you affirmatively accept this version of these Terms");
+    expect(flat(doc.body)).not.toMatch(/[A-Z][a-z]+ \d{1,2}, 20\d\d version/);
   });
 
   it("Sections 29 and 43 give the site's contact email, phone and address", () => {

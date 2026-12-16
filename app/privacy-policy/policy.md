@@ -587,24 +587,33 @@ server; we do not connect your device directly to Gemini for this feature.
 
 We do not automatically include your account name, email, account identifier, location, private
 marketplace messages, Job records, Team Tasks, financial records, or uploaded files. Information you type
-into the conversation is included in the text sent to Google and is not automatically redacted. Technical
-and security data processed by Companies Center are described in Section 5.14.
+into the conversation is included in the text sent to Google and is not automatically redacted.
+
+We use Sanux text only to get an answer from Google and show it to you in the chat. We do not use it for
+advertising, profiling, marketplace ranking, or training our own models, and we do not save it (Section
+17.5). Our server logs that an assistant request was made, as described in Section 5.14, and our error
+records do not include the conversation text.
 
 ### 17.4 Google's Role, Training, and Human Review
 
 Sanux uses Google's paid Gemini API service, through a Google Cloud project with an active billing
 account. Under Google's terms for paid services, Google does not use Sanux prompts or responses to
-improve its products. It processes them as our data processor under the Google Data Processing Addendum
-for Products Where Google is a Data Processor, which limits Google's use to providing the service,
-detecting and preventing violations of its usage policy, keeping the service safe and secure, and
-required legal or regulatory disclosures. We have reviewed these terms and confirm that they give Sanux
-content the same or equal protection as this Policy.
+improve its products, and it processes them as our data processor under the Google Data Processing
+Addendum for Products Where Google is a Data Processor. Under that addendum, Google processes the content
+to provide the service to us and follows our instructions, protects it with technical and organizational
+security measures, requires its personnel to keep it confidential, and remains responsible for any
+subprocessor it uses. Google's Gemini API terms add that Google logs prompts and responses for a limited
+period solely to detect and prevent violations of its usage policies, for safety and security, and for
+required legal or regulatory disclosures.
+
+We have reviewed these terms and confirm that they give Sanux content the same or equal protection as
+this Policy. The one practice we do not control is Google's 55-day abuse-monitoring log described in
+Section 17.5.
 
 Companies Center does not use Sanux prompts or responses to train its own AI models. When Google's safety
-filters or abuse detection flag a prompt or answer, authorized Google employees may review it to enforce
-Google's usage policy. Google states that content logged for abuse monitoring is not used to train AI
-models other than those that enforce its policies. Do not submit personal, sensitive, or confidential
-information.
+filters or abuse detection flag a prompt or answer, authorized Google employees may assess it to enforce
+Google's usage policies. Google states that content logged for abuse monitoring is not used to train AI
+models other than those that enforce its policies.
 
 ### 17.5 Storage and Retention
 
