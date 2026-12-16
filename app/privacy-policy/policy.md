@@ -573,8 +573,8 @@ Customer Support, and exercise privacy rights without using Sanux.
 Before your first message, the app and website show a notice identifying Google Gemini and explaining
 that your submitted text goes to Google. The app and website send no message to Gemini until you select
 Continue. We record the notice version and acceptance time on your account, or locally on your device if
-you are a guest. The account record is kept until you turn Sanux off (Section 17.6) or delete the
-account. An updated notice requires a new acceptance before further submissions.
+you are a guest. Turning Sanux off removes the account record (Section 17.6). An updated notice requires
+a new acceptance before further submissions.
 
 Accepting the Terms or acknowledging this Policy does not by itself authorize a Sanux submission. Your
 separate permission applies to the conversation you choose to send; it does not give the assistant access
@@ -603,17 +603,21 @@ Sanux uses Google's paid Gemini API service, through a Google Cloud project with
 account. Under Google's terms for paid services, Google does not use Sanux prompts or responses to
 improve its products, and it processes them as our data processor under the Google Data Processing
 Addendum for Products Where Google is a Data Processor. Under that addendum, Google processes the content
-to provide the service to us and follows our instructions, protects it with technical and organizational
-security measures, requires its personnel to keep it confidential, and remains responsible for any
-subprocessor it uses. Google's Gemini API terms add that Google logs prompts and responses for a limited
-period, solely for detecting and preventing violations of its Prohibited Use Policy, to keep its services
-safe and secure, and for any required legal or regulatory disclosures.
+to provide the service to us and follows our instructions except where law requires otherwise, protects
+it with technical and organizational security measures, requires its personnel to keep it confidential,
+and remains responsible for any subprocessor it uses. Google's Gemini API terms add that Google logs
+prompts and responses for a limited period, solely for detecting and preventing violations of its
+Prohibited Use Policy, to keep its services safe and secure, and for any required legal or regulatory
+disclosures.
 
 We have reviewed these terms and confirm that they give Sanux content the same or equal protection as
 this Policy. Google controls these practices, and each is described in this Section: its 55-day
 abuse-monitoring log, review of flagged content by authorized Google employees, use of logged content to
 train only the models that enforce its policies, disclosures it must make by law, and transient storage
-or caching in any country where Google or its agents maintain facilities.
+or caching in any country where Google or its agents maintain facilities. Google treats other information
+it collects while providing the paid service to us, such as our account information and settings, billing
+history, and usage details like token counts, under its Controller-Controller Data Protection Terms and
+its privacy policy.
 
 Companies Center does not use Sanux prompts or responses to train its own AI models. When Google's safety
 filters or abuse detection flag a prompt or answer, authorized Google employees may assess it to enforce
@@ -799,8 +803,9 @@ advertising partners.
 
 When providers process information on our behalf, we require use and protection consistent with their
 assigned services, this Policy, and applicable law. Some services also process information for their own
-purposes, including maps, social sign-in, and payment fraud prevention. Section 17 explains Google's
-separate AI uses. A provider's separate notice supplements the disclosures here.
+purposes, including maps, social sign-in, and payment fraud prevention. Section 17 explains how Google
+processes Sanux content for us as our data processor. A provider's separate notice supplements the
+disclosures here.
 
 We may disclose necessary information to professional advisers, insurers, auditors, or investigators, or
 to comply with valid legal process, investigate abuse, protect rights or safety, enforce agreements, or
@@ -990,8 +995,8 @@ newsletters. Applicable deletion requests are handled separately.
 **Sanux conversations.** Not stored in our application database; conversation text remains in interface
 memory while the chat is open. Google receives submitted context and responses as our data processor
 and keeps them for 55 days for abuse monitoring and legal disclosures (Section 17). The AI-consent version
-and time stay on the account until Sanux is turned off or the account is deleted, or on a guest's
-device; they are not conversation content.
+and time are kept on the account, or on a guest's device, and are not conversation content; turning
+Sanux off removes the account record.
 
 **Backup and deletion-ledger copies.** Database snapshots remain until they expire under the backup
 rotation. Deleting an account does not immediately remove existing snapshots. A separate deletion ledger

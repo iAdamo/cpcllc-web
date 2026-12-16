@@ -631,16 +631,17 @@ Platform functions and responds to the questions you choose to submit. You can u
 contact Customer Support, and exercise privacy rights without using it.
 
 Before a first submission, the app or website presents a separate notice naming Google Gemini and
-explaining the disclosure of submitted text. Nothing is sent to Gemini until you select Continue.
+explaining the disclosure of submitted text. The app and website send nothing to Gemini until you select
+Continue.
 Accepting these Terms does not itself authorize an AI submission. Updated notices require renewed
 acceptance as described in Section 17 of the Privacy Policy.
 
-Companies Center sends the conversation text and relevant earlier assistant responses through its server
-to Google. The code does not automatically add private account records, job records, financial
-information, location, marketplace messages, or uploaded files. Personal information you type is
-nevertheless part of the submitted text and is not automatically removed. Do not enter passwords, codes,
-payment credentials, identity documents, exact private addresses, confidential business records, or
-other people's private information.
+Companies Center sends the conversation text, together with Sanux's earlier replies in the same chat (up
+to the 20 most recent messages, each up to 4,000 characters), through its server to Google. The code does
+not automatically add private account records, job records, financial information, location, marketplace
+messages, or uploaded files. Personal information you type is nevertheless part of the submitted text and
+is not automatically removed. Do not enter passwords, codes, payment credentials, identity documents,
+exact private addresses, confidential business records, or other people's private information.
 
 Companies Center does not use Sanux prompts or responses to train its own models and does not save the
 conversation in its application database. Sanux uses Google's paid Gemini API: Google processes

@@ -37,7 +37,9 @@ const expectAll = (doc: string, phrases: string[]) => {
 describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
   it("finds Privacy Policy section 17 with all seven subsections, and Terms section 26", () => {
     for (const n of [1, 2, 3, 4, 5, 6, 7]) expect(section17).toContain(`### 17.${n} `);
-    expect(terms26).toContain("Sanux");
+    // A renamed heading would empty these slices and pass every "not" check below.
+    expect(section174.length).toBeGreaterThan(1000);
+    expect(terms26.length).toBeGreaterThan(1000);
   });
 
   it("names who receives the text: Google, on its paid Gemini API, as our data processor", () => {
@@ -53,7 +55,7 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
 
   it("states what the data processing addendum commits Google to, and attributes logging to the Gemini terms", () => {
     expectAll(section174, [
-      "Under that addendum, Google processes the content to provide the service to us and follows our instructions",
+      "Under that addendum, Google processes the content to provide the service to us and follows our instructions except where law requires otherwise",
       "technical and organizational security measures",
       "requires its personnel to keep it confidential",
       "remains responsible for any subprocessor it uses",
@@ -67,6 +69,10 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
       "Google controls these practices, and each is described in this Section: its 55-day abuse-monitoring log, review of flagged content by authorized Google employees, use of logged content to train only the models that enforce its policies, disclosures it must make by law, and transient storage or caching in any country where Google or its agents maintain facilities",
     ]);
     expect(section17).not.toContain("The one practice we do not control");
+    // Gemini terms, Paid Services: other data stays under Google's controller terms.
+    expect(section174).toContain(
+      "Google treats other information it collects while providing the paid service to us, such as our account information and settings, billing history, and usage details like token counts, under its Controller-Controller Data Protection Terms and its privacy policy",
+    );
   });
 
   it("says exactly what each request carries and how it travels", () => {
@@ -84,7 +90,7 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
     expectAll(section17, [
       "The app and website send no message to Gemini until you select Continue",
       "We record the notice version and acceptance time on your account, or locally on your device if you are a guest",
-      "The account record is kept until you turn Sanux off (Section 17.6) or delete the account",
+      "Turning Sanux off removes the account record (Section 17.6)",
       "An updated notice requires a new acceptance before further submissions",
       "This withdraws the recorded acceptance and blocks further assistant requests from that account",
     ]);
@@ -112,7 +118,8 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
       "**Google Gemini API.** Receives Sanux conversation context through our server after the separate notice is accepted, as our data processor under Google's paid-service terms",
       "Google keeps it for 55 days for abuse monitoring and legal disclosures, authorized Google employees may review flagged content, and logged content trains no models other than those that enforce Google's policies (Section 17)",
       "Google receives submitted context and responses as our data processor and keeps them for 55 days for abuse monitoring and legal disclosures (Section 17)",
-      "The AI-consent version and time stay on the account until Sanux is turned off or the account is deleted",
+      "The AI-consent version and time are kept on the account, or on a guest's device, and are not conversation content; turning Sanux off removes the account record",
+      "Section 17 explains how Google processes Sanux content for us as our data processor",
       "how Google processes it for us, and Google's 55-day abuse-monitoring log.",
     ]);
   });
@@ -128,7 +135,7 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
   it("neither document hedges on Google's protections or links Google's old terms page", () => {
     for (const doc of [policy, terms]) {
       expect(doc).not.toMatch(
-        /Unpaid Services|does not represent that all Sanux submissions|do not promise paid-service protections|possible product improvement|product and model improvement|separate uses and retention|Paid Services terms exclude|where its applicable service terms permit/i,
+        /Unpaid Services|does not represent that all Sanux submissions|do not promise paid-service protections|possible product improvement|product and model improvement|separate uses and retention|Paid Services terms exclude|where its applicable service terms permit|separate AI uses|Google's own (AI )?uses/i,
       );
       // ai.google.dev/gemini-api/terms now redirects to aistudio.google.com/docs/terms.
       expect(doc).not.toContain("ai.google.dev");
@@ -145,6 +152,8 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
   it("the Terms describe Google's processing the same way", () => {
     expectAll(terms26, [
       "Sanux uses Google's paid Gemini API",
+      "The app and website send nothing to Gemini until you select Continue",
+      "together with Sanux's earlier replies in the same chat (up to the 20 most recent messages, each up to 4,000 characters), through its server to Google",
       "Google processes submissions as our data processor and does not use them to improve its products",
       "Google keeps them for 55 days to detect abuse and meet legal disclosure requirements",
       "authorized Google employees may review flagged content",
@@ -152,6 +161,21 @@ describe("Sanux disclosure (App Review 5.1.1(i), 5.1.2(i))", () => {
       "Deleting your account does not erase Google's copies before that period ends",
       "https://aistudio.google.com/docs/terms",
     ]);
+  });
+
+  it("the Terms make no promise the Privacy Policy narrows, and nothing says deletion clears the consent record", () => {
+    expect(terms26).not.toContain("relevant earlier");
+    expect(terms26).not.toContain("Nothing is sent to Gemini");
+    // Account deletion anonymizes the user record but does not clear
+    // aiConsentVersion/aiConsentAt (cpcllc-backend deactivation), so no text
+    // may say deletion removes it until the code does.
+    for (const doc of [policy, terms]) expect(doc).not.toMatch(/(consent|account) record[^.]*(until|when)[^.]*delete/i);
+  });
+
+  it("both documents carry the same Last Updated date", () => {
+    const date = (doc: string) => /\*\*Last Updated:\*\* ([A-Z][a-z]+ \d{1,2}, 20\d\d)/.exec(doc)?.[1];
+    expect(date(policy)).toBeDefined();
+    expect(date(policy)).toBe(date(terms));
   });
 
   it("house style: no em dash in either document, no banned words in the Sanux sections", () => {
