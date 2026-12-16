@@ -269,8 +269,8 @@ before collection begins.
 
 When a user chooses Sanux and accepts its notice, Companies Center processes the text and conversational
 context submitted to the assistant and sends it to Google's Gemini API. The assistant does not retrieve
-private account records or take actions for a user. Section 17 explains the payload, consent, and how
-Google processes it for us.
+private account records or take actions for a user. Section 17 explains the payload, consent, how
+Google processes it for us, and Google's 55-day abuse-monitoring log.
 
 ### 5.17 Cookies and Device Storage
 
@@ -571,9 +571,10 @@ Customer Support, and exercise privacy rights without using Sanux.
 ### 17.2 Separate Permission Before a Message Is Sent
 
 Before your first message, the app and website show a notice identifying Google Gemini and explaining
-that your submitted text goes to Google. No message is sent to Gemini until you select Continue. We
-record the notice version and acceptance time on your account, or locally on your device if you are a
-guest. An updated notice requires a new acceptance before further submissions.
+that your submitted text goes to Google. The app and website send no message to Gemini until you select
+Continue. We record the notice version and acceptance time on your account, or locally on your device if
+you are a guest. The account record is kept until you turn Sanux off (Section 17.6) or delete the
+account. An updated notice requires a new acceptance before further submissions.
 
 Accepting the Terms or acknowledging this Policy does not by itself authorize a Sanux submission. Your
 separate permission applies to the conversation you choose to send; it does not give the assistant access
@@ -581,9 +582,11 @@ to private account records or authorize advertising based on that conversation.
 
 ### 17.3 Information Sent to Google
 
-Companies Center sends Google the instructions needed to operate Sanux, the conversation text you enter,
-and relevant earlier assistant responses to generate an answer. Requests pass through Companies Center's
-server; we do not connect your device directly to Gemini for this feature.
+Companies Center sends Google the instructions needed to operate Sanux and the conversation text you
+enter, together with Sanux's earlier replies in the same chat: each request includes up to the 20 most
+recent messages, each up to 4,000 characters. Requests travel from Companies Center's server to Google
+over an encrypted connection. We do not connect your device directly to Gemini for this feature, so
+Google receives our server's network address, not your device's.
 
 We do not automatically include your account name, email, account identifier, location, private
 marketplace messages, Job records, Team Tasks, financial records, or uploaded files. Information you type
@@ -603,17 +606,19 @@ Addendum for Products Where Google is a Data Processor. Under that addendum, Goo
 to provide the service to us and follows our instructions, protects it with technical and organizational
 security measures, requires its personnel to keep it confidential, and remains responsible for any
 subprocessor it uses. Google's Gemini API terms add that Google logs prompts and responses for a limited
-period solely to detect and prevent violations of its usage policies, for safety and security, and for
-required legal or regulatory disclosures.
+period, solely for detecting and preventing violations of its Prohibited Use Policy, to keep its services
+safe and secure, and for any required legal or regulatory disclosures.
 
 We have reviewed these terms and confirm that they give Sanux content the same or equal protection as
-this Policy. The one practice we do not control is Google's 55-day abuse-monitoring log described in
-Section 17.5.
+this Policy. Google controls these practices, and each is described in this Section: its 55-day
+abuse-monitoring log, review of flagged content by authorized Google employees, use of logged content to
+train only the models that enforce its policies, disclosures it must make by law, and transient storage
+or caching in any country where Google or its agents maintain facilities.
 
 Companies Center does not use Sanux prompts or responses to train its own AI models. When Google's safety
 filters or abuse detection flag a prompt or answer, authorized Google employees may assess it to enforce
-Google's usage policies. Google states that content logged for abuse monitoring is not used to train AI
-models other than those that enforce its policies.
+Google's Prohibited Use Policy. Google states that content logged for abuse monitoring is not used to
+train AI models other than those that enforce its policies.
 
 ### 17.5 Storage and Retention
 
@@ -623,9 +628,9 @@ obtain an answer. Technical diagnostics may be generated under Sections 5.14 and
 separate permission record as described above.
 
 Google states that it retains prompts, context, and outputs for 55 days to detect and prevent violations
-of its usage policy, and that it may store this data transiently or cache it in any country where Google
-or its agents maintain facilities. Google's copies can remain for that period after you close the chat or
-delete a Companies Center account.
+of its Prohibited Use Policy and for any required legal or regulatory disclosures, and that it may store
+this data transiently or cache it in any country where Google or its agents maintain facilities. Google's
+copies can remain for that period after you close the chat or delete a Companies Center account.
 
 Google's Gemini API terms are available at https://aistudio.google.com/docs/terms, its usage policy and
 abuse-monitoring explanation at https://aistudio.google.com/docs/usage-policies, its data processing
@@ -770,8 +775,9 @@ see the device IP for direct device requests.
 
 **Google Gemini API.** Receives Sanux conversation context through our server after the separate notice
 is accepted, as our data processor under Google's paid-service terms. Google does not use it to improve
-its products; Section 17 explains abuse monitoring, human review of flagged content, and the 55-day
-retention.
+its products. Google keeps it for 55 days for abuse monitoring and legal disclosures, authorized Google
+employees may review flagged content, and logged content trains no models other than those that enforce
+Google's policies (Section 17).
 
 **Optional Google and Facebook sign-in.** When enabled and selected, Google or Meta authentication
 exchanges tokens or authorization codes and permitted identity or profile information, including name and
@@ -983,8 +989,9 @@ newsletters. Applicable deletion requests are handled separately.
 
 **Sanux conversations.** Not stored in our application database; conversation text remains in interface
 memory while the chat is open. Google receives submitted context and responses as our data processor
-and keeps them for 55 days for abuse monitoring, as described in Section 17. AI-consent version and time are account or local-device
-records, not conversation content.
+and keeps them for 55 days for abuse monitoring and legal disclosures (Section 17). The AI-consent version
+and time stay on the account until Sanux is turned off or the account is deleted, or on a guest's
+device; they are not conversation content.
 
 **Backup and deletion-ledger copies.** Database snapshots remain until they expire under the backup
 rotation. Deleting an account does not immediately remove existing snapshots. A separate deletion ledger

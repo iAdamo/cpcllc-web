@@ -163,7 +163,12 @@ describe("Terms of Service", () => {
   // arbitration clause too or leave it pointing at an old version.
   it("the arbitration opt-out runs from accepting this version, with no date of its own", () => {
     expect(section(39)).toContain("after you affirmatively accept this version of these Terms");
-    expect(flat(doc.body)).not.toMatch(/[A-Z][a-z]+ \d{1,2}, 20\d\d version/);
+    // No date in Section 39 in any form ("December 16, 2026 version",
+    // "version of December 16, 2026", "dated 12/16/2026").
+    expect(section(39)).not.toMatch(
+      /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}\b|\b\d{1,2}\/\d{1,2}\/(20)?\d\d\b|\b20\d\d-\d\d-\d\d\b/,
+    );
+    expect(flat(doc.body)).not.toMatch(/[A-Z][a-z]+ \d{1,2}, 20\d\d version|version (of|dated) [A-Z][a-z]+ \d{1,2}, 20\d\d/);
   });
 
   it("Sections 29 and 43 give the site's contact email, phone and address", () => {

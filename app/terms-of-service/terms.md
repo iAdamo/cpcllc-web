@@ -644,10 +644,11 @@ other people's private information.
 
 Companies Center does not use Sanux prompts or responses to train its own models and does not save the
 conversation in its application database. Sanux uses Google's paid Gemini API: Google processes
-submissions as our data processor, does not use them to improve its products, and keeps them for 55 days
-to detect abuse, during which authorized Google employees may review flagged content, as explained in
-Section 17 of the Privacy Policy. Deleting your account does not erase Google's copies before that period
-ends. Google's terms are at https://aistudio.google.com/docs/terms.
+submissions as our data processor and does not use them to improve its products. Google keeps them for 55
+days to detect abuse and meet legal disclosure requirements; during that time authorized Google employees
+may review flagged content, and Google trains no models on them other than those that enforce its
+policies, as explained in Section 17 of the Privacy Policy. Deleting your account does not erase Google's
+copies before that period ends. Google's terms are at https://aistudio.google.com/docs/terms.
 
 Signed-in users can turn Sanux off at Profile > Account > Sanux assistant, withdrawing the recorded
 permission and stopping further requests from that account. Turning it back on presents the notice
