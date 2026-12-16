@@ -52,8 +52,14 @@ import {
   FileText,
 } from "lucide-react";
 import { AdminUserMe } from "@/types";
+import type { WebsiteVersions } from "@/lib/legalVersions";
 
-const AdminDashboard = () => {
+const AdminDashboard = ({
+  websiteVersions,
+}: {
+  /** Each website policy's Last Updated date, for Admin > Terms. */
+  websiteVersions?: WebsiteVersions;
+}) => {
   const router = useRouter();
   const { activeView, user } = useGlobalStore();
   const [authState, setAuthState] = useState<"checking" | "ok" | "denied">(
@@ -130,12 +136,12 @@ const AdminDashboard = () => {
 
   return (
     <AdminDashboardLayout badges={badges}>
-      {renderView(activeView as any)}
+      {renderView(activeView as any, websiteVersions)}
     </AdminDashboardLayout>
   );
 };
 
-function renderView(view: string) {
+function renderView(view: string, websiteVersions?: WebsiteVersions) {
   switch (view) {
     case "dashboard":
       return <DashboardView />;
@@ -279,7 +285,7 @@ function renderView(view: string) {
     case "settings":
       return <SettingsView />;
     case "terms":
-      return <TermsView />;
+      return <TermsView websiteVersions={websiteVersions} />;
     case "retention":
       return <RetentionView />;
     case "legal_requests":

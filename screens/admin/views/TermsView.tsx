@@ -19,6 +19,13 @@ import {
   type AdminTerms,
   type TermsType,
 } from "@/axios/terms";
+import {
+  isWebsitePolicy,
+  publishPlan,
+  WEBSITE_POLICIES,
+  type PublishPlan,
+  type WebsiteVersions,
+} from "@/lib/legalVersions";
 
 const TYPES: {
   type: TermsType;
@@ -30,13 +37,13 @@ const TYPES: {
     type: "privacy",
     label: "Privacy Policy",
     icon: ShieldCheck,
-    defaultUrl: "https://companiescenter.com/privacy-policy",
+    defaultUrl: WEBSITE_POLICIES.privacy.url,
   },
   {
     type: "service",
     label: "Terms of Service",
     icon: FileText,
-    defaultUrl: "https://companiescenter.com/terms-of-service",
+    defaultUrl: WEBSITE_POLICIES.service.url,
   },
   {
     type: "payments",
@@ -52,7 +59,36 @@ function fmtDate(v?: string) {
   return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString();
 }
 
-export function TermsView() {
+/**
+ * What the admin can publish for the selected policy. The Privacy Policy and
+ * the Terms of Service take their version from the website's Last Updated
+ * date (lib/legalVersions), so the admin decides when, not what.
+ */
+export function PlanNotice({ plan, label }: { plan: PublishPlan; label: string }) {
+  if (plan.kind === "typed") return null;
+  const tone =
+    plan.kind === "publish"
+      ? "border-brand-200 bg-brand-50 text-brand-800 dark:border-brand-900/50 dark:bg-brand-950/30 dark:text-brand-200"
+      : "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300";
+  let text: string;
+  if (plan.kind === "undated") {
+    text = `The website's ${label} has no Last Updated date at the top, so there is no version to publish. Add the date to the document and deploy the website.`;
+  } else if (plan.kind === "current") {
+    text = `Users already accept the ${label} the website shows (last updated ${plan.version}). To change it, edit the document and deploy the website; its new Last Updated date becomes the next version you can publish here.`;
+  } else if (plan.replaces) {
+    text = `The website's ${label} was last updated ${plan.version}. Users still accept ${plan.replaces}. Publish when you want everyone to accept the ${plan.version} text.`;
+  } else {
+    text = `The website's ${label} was last updated ${plan.version}. No version is published yet.`;
+  }
+  return <p className={`mt-4 rounded-lg border p-3 text-sm ${tone}`}>{text}</p>;
+}
+
+export function TermsView({
+  websiteVersions = {},
+}: {
+  /** Each website policy's Last Updated date, read when the site was built (app/admin/page.tsx). */
+  websiteVersions?: WebsiteVersions;
+}) {
   const qc = useQueryClient();
   const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: adminKeys.terms,
@@ -70,8 +106,16 @@ export function TermsView() {
   const [contentUrl, setContentUrl] = useState(TYPES[0].defaultUrl);
   const [confirming, setConfirming] = useState(false);
 
+  const plan = publishPlan(type, websiteVersions, byType.get(type)?.version);
+  // A website policy publishes the date and page the website shows; only
+  // Payments Terms, which has no page here, takes typed values.
+  const fromWebsite = isWebsitePolicy(type);
+  const nextVersion =
+    plan.kind === "typed" ? version.trim() : plan.kind === "publish" ? plan.version : "";
+  const nextUrl = fromWebsite ? WEBSITE_POLICIES[type].url : contentUrl.trim();
+
   const publish = useMutation({
-    mutationFn: () => publishTerms({ termsType: type, version: version.trim(), contentUrl: contentUrl.trim() }),
+    mutationFn: () => publishTerms({ termsType: type, version: nextVersion, contentUrl: nextUrl }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: adminKeys.terms });
       setConfirming(false);
@@ -87,7 +131,11 @@ export function TermsView() {
   };
 
   const activeLabel = TYPES.find((x) => x.type === type)?.label ?? type;
-  const canPublish = version.trim().length > 0 && contentUrl.trim().length > 0;
+  // A website policy waits for the current versions to load, so it never
+  // offers to publish the text users already accept.
+  const canPublish = fromWebsite
+    ? data !== undefined && plan.kind === "publish"
+    : nextVersion.length > 0 && nextUrl.length > 0;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -99,8 +147,9 @@ export function TermsView() {
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Publish a new version of a policy to require every user to re-accept
-            it. The document text lives on the website; here you bump the version
-            that users accept.
+            it. The Privacy Policy and Terms of Service are written on the
+            website, and their Last Updated date is their version: here you
+            decide when users must accept the text the website shows.
           </p>
         </div>
         <button
@@ -196,7 +245,36 @@ export function TermsView() {
           ))}
         </div>
 
-        {/* Inputs */}
+        <PlanNotice plan={plan} label={activeLabel} />
+
+        {/* Inputs: typed only for a policy the website does not show */}
+        {fromWebsite ? (
+          <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                New version (the website&apos;s Last Updated date)
+              </dt>
+              <dd className="font-semibold text-slate-900 dark:text-white">
+                {plan.kind === "publish" ? plan.version : "Nothing new to publish"}
+              </dd>
+            </div>
+            <div>
+              <dt className="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Content URL
+              </dt>
+              <dd>
+                <a
+                  href={nextUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 break-all text-brand-700 hover:underline dark:text-brand-300"
+                >
+                  {nextUrl} <ExternalLink size={12} className="shrink-0" />
+                </a>
+              </dd>
+            </div>
+          </dl>
+        ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -227,13 +305,14 @@ export function TermsView() {
             />
           </label>
         </div>
+        )}
 
         {/* Warning */}
         <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
           <AlertTriangle size={15} className="mt-0.5 shrink-0" />
           <span>
             Publishing sets this as the active {activeLabel} and invalidates
-            every user&apos;s acceptance — all users will be prompted to re-accept
+            every user&apos;s acceptance: all users will be prompted to re-accept
             on next app open. This cannot be undone (you would publish another
             version to change it).
           </span>
@@ -255,8 +334,8 @@ export function TermsView() {
           {confirming ? (
             <>
               <span className="mr-auto text-sm text-slate-600 dark:text-slate-300">
-                Publish <strong>{version.trim()}</strong> of {activeLabel} for
-                all users?
+                Publish the {activeLabel}, version{" "}
+                <strong>{nextVersion}</strong>, for all users?
               </span>
               <button
                 type="button"
@@ -267,7 +346,7 @@ export function TermsView() {
               </button>
               <button
                 type="button"
-                disabled={publish.isPending}
+                disabled={publish.isPending || !canPublish}
                 onClick={() => publish.mutate()}
                 className="flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
